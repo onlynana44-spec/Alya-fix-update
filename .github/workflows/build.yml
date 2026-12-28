@@ -16,7 +16,11 @@ jobs:
         working-directory: mod
         run: |
           chmod +x gradlew
-          ./gradlew build
+          for i in 1 2 3; do
+            ./gradlew build --no-configuration-cache && exit 0
+            sleep 120
+          done
+          exit 1
       - uses: actions/upload-artifact@v7
         with:
           name: alya-jar
